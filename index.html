@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Burger Foundry — Hand-Smashed Burgers &amp; Grill</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#fff;--cream:#faf7f2;--muted-bg:#f4f4f5;--ink:#18181b;--soft:#52525b;--muted:#71717a;--border:#e4e4e7;--warm:#e7e2d8;--brand:#b91c1c;--brand-d:#991b1b;--ok:#15803d;--ok-bg:#dcfce7;--warn:#b45309;--warn-bg:#fef3c7;--danger:#b91c1c;--danger-bg:#fee2e2;--shadow:0 10px 25px -5px rgba(24,24,27,.08)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Plus Jakarta Sans",-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+    h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif}
+    img{display:block;max-width:100%;background:#e7e2d8}
+    button,input,select,textarea{font-family:inherit}
+    .container{max-width:1180px;margin:0 auto;padding:0 1.25rem}
+
+    /* Header */
+    .top-bar{background:#18181b;color:#d4d4d8;font-size:.78rem;padding:.45rem 0}
+    .top-bar-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+    .staff-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.24);padding:.24rem .7rem;border-radius:4px;font-size:.75rem;font-weight:600;cursor:pointer}
+    .staff-btn:hover{background:var(--brand);border-color:var(--brand)}
+    .site-header{position:sticky;top:0;z-index:90;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+    .header-in{height:68px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .logo{display:flex;align-items:center;gap:.6rem;cursor:pointer;text-decoration:none;color:var(--ink)}
+    .logo-mark{width:34px;height:34px;background:var(--brand);color:#fff;border-radius:6px;display:grid;place-items:center;font-weight:700}
+    .logo-t{font-family:"Playfair Display",serif;font-size:1.22rem;font-weight:700;line-height:1.1}
+    .logo-s{font-size:.64rem;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);font-weight:600}
+    .main-nav{display:flex;gap:1.4rem}
+    .nav-link{background:none;border:none;color:var(--soft);font-size:.89rem;font-weight:600;cursor:pointer;padding:.3rem 0;border-bottom:2px solid transparent}
+    .nav-link:hover,.nav-link.active{color:var(--brand);border-bottom-color:var(--brand)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.58rem 1.1rem;border-radius:6px;font-size:.86rem;font-weight:600;cursor:pointer;border:1px solid transparent;transition:.15s}
+    .btn-primary{background:var(--brand);color:#fff}.btn-primary:hover{background:var(--brand-d)}
+    .btn-dark{background:var(--ink);color:#fff}
+    .btn-outline{background:#fff;color:var(--ink);border-color:var(--border)}.btn-outline:hover{border-color:var(--ink)}
+    .btn-sm{padding:.36rem .72rem;font-size:.78rem}
+    .view{display:none}.view.active{display:block}
+
+    /* Hero & Public Sections */
+    .hero{background:var(--cream);border-bottom:1px solid var(--warm);padding:3rem 0 3.5rem}
+    .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:2.5rem;align-items:center}
+    .eyebrow{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;color:var(--brand);margin-bottom:.7rem}
+    .hero h1{font-size:clamp(2rem,3.6vw,3rem);line-height:1.12;margin-bottom:.9rem}
+    .hero p{color:var(--soft);max-width:480px;margin-bottom:1.4rem}
+    .trust{display:flex;gap:1.5rem;padding-top:1.1rem;border-top:1px solid var(--warm);font-size:.82rem;color:var(--soft);margin-top:1.4rem}
+    .trust strong{display:block;color:var(--ink);font-size:.94rem}
+    .hero-media{position:relative}
+    .hero-frame{border-radius:12px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3}
+    .hero-frame img,.special-thumb img,.menu-row img,.pos-tile img{width:100%;height:100%;object-fit:cover}
+    .hero-badge{position:absolute;bottom:-14px;left:18px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:.7rem .95rem;box-shadow:var(--shadow);display:flex;align-items:center;gap:.7rem}
+
+    .band{padding:3.25rem 0}
+    .band-cream{background:var(--cream);border-top:1px solid var(--warm);border-bottom:1px solid var(--warm)}
+    .band-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+
+    .special-card{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+    .special-card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+    .special-thumb{position:relative;aspect-ratio:16/10;overflow:hidden}
+    .special-tag{position:absolute;top:10px;left:10px;background:#fff;color:var(--ink);font-size:.69rem;font-weight:700;text-transform:uppercase;padding:.22rem .55rem;border-radius:4px}
+    .special-body{padding:1rem;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+    .special-foot{display:flex;justify-content:space-between;align-items:center;padding-top:.7rem;border-top:1px solid var(--border);margin-top:.8rem}
+
+    .cat-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.4rem;border-bottom:1px solid var(--border);padding-bottom:.8rem}
+    .cat-tab{background:#fff;border:1px solid var(--border);color:var(--soft);padding:.4rem .9rem;border-radius:999px;font-size:.83rem;font-weight:600;cursor:pointer}
+    .cat-tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .menu-row{background:#fff;border:1px solid var(--border);border-radius:10px;padding:.85rem;display:flex;gap:.95rem;align-items:center}
+    .menu-row img{width:84px;height:84px;border-radius:8px;flex-shrink:0}
+
+    /* Forms & Reservations */
+    .res-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:2rem;align-items:start;padding:2.5rem 0}
+    .card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1.35rem}
+    .form-2{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+    .field{margin-bottom:.85rem}
+    .field label{display:block;font-size:.79rem;font-weight:600;margin-bottom:.28rem}
+    .field input,.field select,.field textarea{width:100%;padding:.55rem .72rem;border:1px solid var(--border);border-radius:6px;font-size:.88rem;background:#fff}
+    .field input:focus,.field select:focus{outline:none;border-color:var(--ink)}
+
+    footer{background:#18181b;color:#a1a1aa;padding:2.75rem 0 1.4rem;font-size:.85rem}
+    .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;padding-bottom:1.75rem;border-bottom:1px solid #27272a}
+    footer h4{color:#fff;font-size:.9rem;margin-bottom:.7rem;font-family:"Plus Jakarta Sans",sans-serif}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+    .footer-links button{background:none;border:none;color:#a1a1aa;cursor:pointer;text-align:left;font-size:.84rem}
+    .footer-links button:hover{color:#fff}
+
+    /* Drawer */
+    .drawer-bg{position:fixed;inset:0;background:rgba(24,24,27,.45);z-index:200;display:none;justify-content:flex-end}
+    .drawer-bg.open{display:flex}
+    .drawer{width:100%;max-width:380px;background:#fff;height:100%;display:flex;flex-direction:column}
+    .drawer-head,.drawer-foot{padding:1.1rem 1.2rem;border-bottom:1px solid var(--border)}
+    .drawer-foot{border-bottom:none;border-top:1px solid var(--border);background:var(--cream)}
+    .drawer-body{flex:1;overflow-y:auto;padding:1.1rem 1.2rem}
+
+    /* Admin Portal */
+    .admin-shell{display:none;min-height:100vh;background:var(--muted-bg)}
+    .admin-shell.active{display:grid;grid-template-columns:230px 1fr}
+    .admin-side{background:#fff;border-right:1px solid var(--border);padding:1.1rem .8rem;display:flex;flex-direction:column;justify-content:space-between}
+    .admin-nav{display:flex;flex-direction:column;gap:.25rem;margin-top:.9rem}
+    .admin-tab{background:transparent;border:none;width:100%;text-align:left;padding:.6rem .75rem;border-radius:6px;font-size:.86rem;font-weight:600;color:var(--soft);cursor:pointer}
+    .admin-tab:hover{background:var(--muted-bg);color:var(--ink)}
+    .admin-tab.active{background:var(--ink);color:#fff}
+    .admin-top{background:#fff;border-bottom:1px solid var(--border);padding:.75rem 1.35rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+    .admin-body{padding:1.35rem;max-width:1240px}
+    .admin-page{display:none}.admin-page.active{display:block}
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.2rem}
+    .kpi-val{font-size:1.55rem;font-weight:700;margin:.2rem 0}
+    .badge{display:inline-flex;padding:.16rem .52rem;border-radius:999px;font-size:.71rem;font-weight:700}
+    .b-ok{background:var(--ok-bg);color:var(--ok)}.b-warn{background:var(--warn-bg);color:var(--warn)}.b-danger{background:var(--danger-bg);color:var(--danger)}.b-muted{background:var(--muted-bg);color:var(--soft)}
+
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:.85rem}
+    th,td{text-align:left;padding:.65rem .5rem;border-bottom:1px solid var(--border);vertical-align:middle}
+    th{font-size:.72rem;text-transform:uppercase;color:var(--muted)}
+
+    .floor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.75rem}
+    .t-box{border:1px solid var(--border);border-radius:8px;padding:.8rem;cursor:pointer;background:#fff}
+    .t-box.available{border-left:4px solid var(--ok)}
+    .t-box.occupied{border-left:4px solid var(--danger);background:#fef2f2}
+    .t-box.reserved{border-left:4px solid var(--warn);background:#fffbeb}
+
+    .pos-split{display:grid;grid-template-columns:1.3fr 1fr;gap:1.15rem;align-items:start}
+    .pos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.7rem}
+    .pos-tile{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff;text-align:left;cursor:pointer}
+    .pos-tile:hover{border-color:var(--ink)}
+    .pos-tile img{height:80px}
+    .stock-track{width:90px;height:6px;background:var(--muted-bg);border-radius:99px;overflow:hidden;margin-top:4px}
+    .stock-fill{height:100%}
+
+    .modal-bg{position:fixed;inset:0;background:rgba(24,24,27,.55);display:none;place-items:center;padding:1rem;z-index:400}
+    .modal-bg.open{display:grid}
+    .receipt{background:#fff;color:#111;width:100%;max-width:340px;padding:1.35rem;border-radius:6px;font-family:"Courier New",monospace}
+    .receipt hr{border:none;border-top:1px dashed #9ca3af;margin:.65rem 0}
+    .toast{position:fixed;bottom:1.1rem;right:1.1rem;background:#18181b;color:#fff;padding:.62rem 1rem;border-radius:6px;font-size:.84rem;font-weight:600;z-index:500;display:none}
+
+    @media(max-width:900px){
+      .hero-grid,.res-layout,.pos-split,.grid-3,.kpi-grid,.footer-grid,.grid-2,.form-2{grid-template-columns:1fr}
+      .main-nav{display:none}
+      .admin-shell.active{grid-template-columns:1fr}
+      .admin-nav{flex-direction:row;overflow-x:auto}
+    }
+    @media print{
+      body *{visibility:hidden}
+      #receiptModal,#receiptModal *{visibility:visible}
+      #receiptModal{position:static;background:none;display:block}
+      .no-print{display:none!important}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PUBLIC WEBSITE ==================== -->
+  <div id="publicSite">
+    <div class="top-bar no-print">
+      <div class="container top-bar-in">
+        <div>MM Alam Road, Gulberg III, Lahore &bull; Open Daily 12:00 PM &ndash; 2:00 AM</div>
+        <div style="display:flex;align-items:center;gap:.8rem">
+          <span>Order Line: +92 42 3578 9012</span>
+          <button class="staff-btn" onclick="toggleMode('admin','highlights')">Staff &amp; POS Portal</button>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header no-print">
+      <div class="container header-in">
+        <a class="logo" onclick="openPublicPage('home')">
+          <div class="logo-mark">BF</div>
+          <div><div class="logo-t">The Burger Foundry</div><div class="logo-s">Kitchen &amp; Grill</div></div>
+        </a>
+        <nav class="main-nav">
+          <button class="nav-link active" id="navHome" onclick="openPublicPage('home')">Home</button>
+          <button class="nav-link" onclick="openPublicPage('home','specials')">Featured Deals</button>
+          <button class="nav-link" onclick="openPublicPage('home','menu')">Menu</button>
+          <button class="nav-link" id="navRes" onclick="openPublicPage('reservations')">Reservations</button>
+        </nav>
+        <div style="display:flex;gap:.55rem">
+          <button class="btn btn-outline btn-sm" onclick="toggleDrawer(true)">Order Bag (<span id="bagCount">0</span>)</button>
+          <button class="btn btn-primary btn-sm" onclick="openPublicPage('reservations')">Book a Table</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="pub-home" class="view active">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">100% Fresh Halal Cuts &bull; Never Frozen</span>
+            <h1>Hand-Smashed Burgers &amp; Crispy Chicken, Made to Order.</h1>
+            <p>Seared on a cast-iron flat top for crisp caramelized edges, served on house-baked potato brioche with golden fries and craft sauces.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:.75rem">
+              <button class="btn btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Order From Menu</button>
+              <button class="btn btn-outline" onclick="openPublicPage('reservations')">Reserve a Dining Table</button>
+            </div>
+            <div class="trust">
+              <div><strong>20 Mins</strong>Avg. Prep Time</div>
+              <div><strong>35+ Seats</strong>Family &amp; Patio</div>
+              <div><strong>Till 2 AM</strong>Late Night Grill</div>
+            </div>
+          </div>
+          <div class="hero-media">
+            <div class="hero-frame">
+              <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80" alt="Double Smash Burger" />
+            </div>
+            <div class="hero-badge">
+              <span class="badge b-warn" style="font-size:.84rem">4.9 &#9733;</span>
+              <div><div style="font-weight:700;font-size:.86rem">Top Rated Burger Spot</div><div style="font-size:.74rem;color:var(--muted)">1,800+ verified reviews</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="specials">
+        <div class="container">
+          <div class="band-head">
+            <div><h2>Chef&rsquo;s Highlights &amp; Daily Deals</h2><p style="color:var(--soft);font-size:.92rem">Signature favorites and value combos highlighted from our kitchen</p></div>
+            <button class="btn btn-outline btn-sm" onclick="toggleMode('admin','highlights')">Manage Highlights &rarr;</button>
+          </div>
+          <div id="pubHighlightsGrid" class="grid-3"></div>
+        </div>
+      </section>
+
+      <section class="band band-cream" id="menu">
+        <div class="container">
+          <div class="band-head">
+            <div><h2>Explore Full Menu</h2><p style="color:var(--soft);font-size:.92rem">Add dishes to your bag for takeaway or send directly to counter billing</p></div>
+          </div>
+          <div id="pubCatTabs" class="cat-tabs"></div>
+          <div id="pubMenuGrid" class="grid-2"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="pub-reservations" class="view">
+      <div style="background:var(--cream);border-bottom:1px solid var(--warm);padding:2.2rem 0">
+        <div class="container">
+          <span class="eyebrow">Table Reservations</span>
+          <h1 style="font-size:2.2rem">Reserve Your Table Online</h1>
+          <p style="color:var(--soft);max-width:540px">Instant confirmation. Your booking goes straight to our Reception Host desk.</p>
+        </div>
+      </div>
+      <div class="container res-layout">
+        <div style="display:flex;flex-direction:column;gap:1.15rem">
+          <div style="border-radius:10px;overflow:hidden;border:1px solid var(--border);background:#fff">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Dining Room" style="width:100%;height:220px;object-fit:cover" />
+            <div style="padding:1.1rem"><h3>Dining Room &amp; Family Booths</h3><p style="font-size:.86rem;color:var(--soft);margin-top:.25rem">Choose Indoor Hall, Family Booths, Outdoor Patio, or our VIP Lounge.</p></div>
+          </div>
+          <div class="card"><h3 style="margin-bottom:.75rem">Upcoming Bookings</h3><div id="pubBookingsList"></div></div>
+        </div>
+        <div class="card">
+          <h2 style="margin-bottom:.25rem">Book a Table</h2>
+          <p style="font-size:.85rem;color:var(--muted);margin-bottom:1.15rem">Receive an instant reservation confirmation code.</p>
+          <form onsubmit="submitReservation(event)">
+            <div class="form-2">
+              <div class="field"><label>Guest Name *</label><input type="text" id="resName" placeholder="Hamza Tariq" required /></div>
+              <div class="field"><label>Phone *</label><input type="tel" id="resPhone" placeholder="0300-1234567" required /></div>
+            </div>
+            <div class="form-2">
+              <div class="field"><label>Date *</label><input type="date" id="resDate" required /></div>
+              <div class="field"><label>Time *</label><input type="time" id="resTime" value="20:00" required /></div>
+            </div>
+            <div class="form-2">
+              <div class="field"><label>Guests *</label><input type="number" id="resGuests" min="1" max="20" value="4" required /></div>
+              <div class="field"><label>Zone</label><select id="resZone"><option>Indoor Hall</option><option>Family Booth</option><option>Outdoor Patio</option><option>VIP Lounge</option></select></div>
+            </div>
+            <div class="field"><label>Special Requests</label><textarea id="resNotes" rows="2" placeholder="Birthday table, baby chair..."></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%">Confirm Table Reservation</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <footer class="no-print">
+      <div class="container">
+        <div class="footer-grid">
+          <div><h4 class="serif" style="font-size:1.1rem">The Burger Foundry</h4><p>MM Alam Road, Gulberg III, Lahore.<br/>Open daily 12:00 PM to 2:00 AM.</p></div>
+          <div><h4>Website</h4><ul class="footer-links"><li><button onclick="openPublicPage('home')">Home &amp; Deals</button></li><li><button onclick="openPublicPage('home','menu')">Menu</button></li><li><button onclick="openPublicPage('reservations')">Reservations</button></li></ul></div>
+          <div><h4>Operations MVP</h4><ul class="footer-links"><li><button onclick="toggleMode('admin','highlights')">Owner Highlights</button></li><li><button onclick="toggleMode('admin','reception')">Reception Desk</button></li><li><button onclick="toggleMode('admin','billing')">Billing / POS</button></li><li><button onclick="toggleMode('admin','inventory')">Inventory Stock</button></li></ul></div>
+        </div>
+        <div style="padding-top:1.15rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.79rem">
+          <span>&copy; 2026 The Burger Foundry MVP</span>
+          <button onclick="resetDemo()" style="background:none;border:none;color:#a1a1aa;cursor:pointer;text-decoration:underline">Reset Demo Data</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Public Order Bag Drawer -->
+  <div id="orderDrawer" class="drawer-bg no-print" onclick="if(event.target===this) toggleDrawer(false)">
+    <div class="drawer">
+      <div class="drawer-head" style="display:flex;justify-content:space-between;align-items:center">
+        <h3>Your Order Bag</h3>
+        <button class="btn btn-outline btn-sm" onclick="toggleDrawer(false)">Close</button>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+      <div class="drawer-foot">
+        <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:.75rem"><span>Estimated Total</span><span id="drawerTotal">Rs. 0</span></div>
+        <button class="btn btn-primary" style="width:100%" onclick="sendBagToPos()">Send Order to Counter Billing &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STAFF BACK-OFFICE MVP ==================== -->
+  <div id="adminShell" class="admin-shell">
+    <aside class="admin-side no-print">
+      <div>
+        <div style="padding-bottom:.9rem;border-bottom:1px solid var(--border)">
+          <div style="font-weight:700;font-size:1.02rem">Foundry Back-Office</div>
+          <div style="font-size:.74rem;color:var(--muted)">Operations &amp; POS MVP</div>
+        </div>
+        <nav class="admin-nav">
+          <button class="admin-tab active" data-tab="highlights" onclick="openAdminTab('highlights')">Owner Highlights</button>
+          <button class="admin-tab" data-tab="reception" onclick="openAdminTab('reception')">Reception Desk</button>
+          <button class="admin-tab" data-tab="billing" onclick="openAdminTab('billing')">Billing / POS</button>
+          <button class="admin-tab" data-tab="inventory" onclick="openAdminTab('inventory')">Inventory Stock</button>
+        </nav>
+      </div>
+      <div style="padding-top:.9rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:.45rem">
+        <button class="btn btn-outline btn-sm" onclick="toggleMode('public')">&larr; Public Website</button>
+        <button class="btn btn-outline btn-sm" onclick="resetDemo()">Reset Demo Data</button>
+      </div>
+    </aside>
+
+    <div>
+      <div class="admin-top no-print">
+        <strong id="adminTitle">Owner Highlights &amp; KPIs</strong>
+        <select id="currencySelect" onchange="state.currency=this.value;saveState();renderAll();" style="padding:.32rem .55rem;border:1px solid var(--border);border-radius:6px;font-size:.82rem">
+          <option value="Rs. ">PKR (Rs.)</option>
+          <option value="$">USD ($)</option>
+        </select>
+      </div>
+
+      <div class="admin-body">
+        <!-- 1. OWNER HIGHLIGHTS -->
+        <div id="adm-highlights" class="admin-page active">
+          <div id="kpiGrid" class="kpi-grid"></div>
+          <div class="grid-2" style="align-items:start">
+            <div class="card">
+              <h3 style="margin-bottom:.25rem">Featured Website Highlights</h3>
+              <p style="font-size:.83rem;color:var(--muted);margin-bottom:.9rem">Toggle which items appear in the Chef&rsquo;s Highlights section on the homepage.</p>
+              <div class="table-wrap"><table><thead><tr><th>Item</th><th>Promo Tag</th><th>Status</th><th>Action</th></tr></thead><tbody id="hlBody"></tbody></table></div>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:.9rem">Add New Menu Item</h3>
+              <form onsubmit="addMenuItem(event)">
+                <div class="form-2">
+                  <div class="field"><label>Dish Name *</label><input type="text" id="newMName" placeholder="Smoky BBQ Burger" required /></div>
+                  <div class="field"><label>Category</label><select id="newMCat"><option>Burgers</option><option>Chicken</option><option>Combos</option><option>Sides</option><option>Drinks</option></select></div>
+                </div>
+                <div class="form-2">
+                  <div class="field"><label>Price *</label><input type="number" id="newMPrice" min="1" placeholder="850" required /></div>
+                  <div class="field"><label>Highlight Tag</label><input type="text" id="newMTag" value="Chef Special" /></div>
+                </div>
+                <div class="field"><label>Description</label><input type="text" id="newMDesc" placeholder="Chargrilled patty, smoky BBQ glaze, crispy onions" /></div>
+                <div class="field"><label style="display:flex;align-items:center;gap:.45rem;cursor:pointer"><input type="checkbox" id="newMHl" checked style="width:auto" /> Feature in Homepage Highlights</label></div>
+                <button type="submit" class="btn btn-primary" style="width:100%">+ Add Dish to Website &amp; POS</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. RECEPTION DESK -->
+        <div id="adm-reception" class="admin-page">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem">
+            <div id="recSummary" style="display:flex;gap:.45rem;flex-wrap:wrap"></div>
+          </div>
+          <div class="grid-2" style="align-items:start">
+            <div class="card">
+              <h3 style="margin-bottom:.75rem">Live Table Map (Click to Cycle Status)</h3>
+              <div id="floorGrid" class="floor-grid"></div>
+              <hr style="border:none;border-top:1px solid var(--border);margin:1.1rem 0" />
+              <h4 style="margin-bottom:.6rem;font-family:inherit;font-size:.92rem">Seat Walk-In Guest</h4>
+              <form onsubmit="seatWalkIn(event)" style="display:flex;gap:.5rem;flex-wrap:wrap">
+                <input type="text" id="walkName" placeholder="Guest Name" required style="flex:2;min-width:130px;padding:.5rem;border:1px solid var(--border);border-radius:6px" />
+                <select id="walkTable" style="flex:1;min-width:110px;padding:.5rem;border:1px solid var(--border);border-radius:6px"></select>
+                <button type="submit" class="btn btn-dark btn-sm">Seat Guest</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:.75rem">Reservation Check-In Queue</h3>
+              <div class="table-wrap"><table><thead><tr><th>Guest</th><th>Time</th><th>Zone</th><th>Status</th><th>Action</th></tr></thead><tbody id="recResBody"></tbody></table></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. BILLING / POS -->
+        <div id="adm-billing" class="admin-page">
+          <div class="pos-split">
+            <div class="card">
+              <div style="display:flex;gap:.6rem;margin-bottom:.8rem;flex-wrap:wrap">
+                <input type="text" id="posSearch" placeholder="Search menu..." oninput="renderPosMenu()" style="flex:1;padding:.5rem .7rem;border:1px solid var(--border);border-radius:6px" />
+              </div>
+              <div id="posCats" class="cat-tabs" style="margin-bottom:1rem"></div>
+              <div id="posGrid" class="pos-grid"></div>
+            </div>
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
+                <h3>Current Bill</h3>
+                <button class="btn btn-outline btn-sm" onclick="posCart=[];renderPosCart()">Clear</button>
+              </div>
+              <div class="form-2">
+                <div class="field"><label>Order Type</label><select id="posType" onchange="document.getElementById('posTblWrap').style.display=this.value==='Dine-In'?'block':'none'"><option>Dine-In</option><option>Takeaway</option><option>Delivery</option></select></div>
+                <div class="field" id="posTblWrap"><label>Table</label><select id="posTable"></select></div>
+              </div>
+              <div id="posCartBox" style="max-height:220px;overflow-y:auto;margin-bottom:.75rem"></div>
+              <div class="form-2">
+                <div class="field"><label>Discount (%)</label><input type="number" id="posDisc" min="0" max="100" value="0" oninput="renderPosTotals()" /></div>
+                <div class="field"><label>Tax (%)</label><input type="number" id="posTax" min="0" max="30" value="5" oninput="renderPosTotals()" /></div>
+              </div>
+              <div class="field"><label>Payment</label><select id="posPay"><option>Cash</option><option>Card</option><option>JazzCash / EasyPaisa</option></select></div>
+              <div id="posTotals" style="background:var(--cream);padding:.8rem;border-radius:8px;border:1px solid var(--warm);margin-bottom:.85rem"></div>
+              <button class="btn btn-primary" style="width:100%" onclick="completeBill()">Complete &amp; Print Receipt</button>
+            </div>
+          </div>
+          <div class="card" style="margin-top:1.15rem">
+            <h3 style="margin-bottom:.75rem">Recent Bills &amp; Invoices</h3>
+            <div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Time</th><th>Type</th><th>Items</th><th>Payment</th><th>Total</th><th>Receipt</th></tr></thead><tbody id="invBody"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- 4. INVENTORY -->
+        <div id="adm-inventory" class="admin-page">
+          <div id="lowBanner"></div>
+          <div class="grid-2" style="grid-template-columns:1.6fr 1fr;align-items:start">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.85rem;gap:.5rem;flex-wrap:wrap">
+                <h3>Kitchen Stock</h3>
+                <input type="text" id="invSearch" placeholder="Search stock..." oninput="renderInventory()" style="padding:.45rem .65rem;border:1px solid var(--border);border-radius:6px;max-width:200px" />
+              </div>
+              <div class="table-wrap"><table><thead><tr><th>Item</th><th>Level</th><th>Status</th><th>Adjust</th></tr></thead><tbody id="invBody2"></tbody></table></div>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:.85rem">Add Stock Item</h3>
+              <form onsubmit="addInvItem(event)">
+                <div class="field"><label>Ingredient / Supply *</label><input type="text" id="invName" placeholder="Cheddar Slices" required /></div>
+                <div class="form-2">
+                  <div class="field"><label>Quantity *</label><input type="number" id="invQty" min="0" value="40" required /></div>
+                  <div class="field"><label>Unit</label><input type="text" id="invUnit" value="pcs" required /></div>
+                </div>
+                <div class="field"><label>Low Stock Alert At *</label><input type="number" id="invMin" min="1" value="15" required /></div>
+                <button type="submit" class="btn btn-dark" style="width:100%">+ Add to Inventory</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div id="receiptModal" class="modal-bg">
+    <div>
+      <div id="receiptPaper" class="receipt"></div>
+      <div class="no-print" style="display:flex;gap:.5rem;margin-top:.75rem;justify-content:center">
+        <button class="btn btn-primary btn-sm" onclick="window.print()">Print Receipt</button>
+        <button class="btn btn-outline btn-sm" style="background:#fff" onclick="document.getElementById('receiptModal').classList.remove('open')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast no-print"></div>
+
+  <script>
+    const KEY = "burger_foundry_mvp_v2";
+    const IMGS = {
+      smash: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80",
+      chicken: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=700&q=80",
+      combo: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80",
+      fries: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80",
+      wings: "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=700&q=80",
+      shake: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80",
+      cola: "https://images.unsplash.com/photo-1581636625402-29b2a704ef13?auto=format&fit=crop&w=700&q=80"
+    };
+
+    const defaultData = () => ({
+      currency: "Rs. ",
+      menu: [
+        { id:"m1", name:"Foundry Double Smash", cat:"Burgers", price:950, img:IMGS.smash, desc:"Two seared beef patties, aged cheddar, caramelized onions, house sauce.", hl:true, tag:"Best Seller", inv:"i1" },
+        { id:"m2", name:"Buttermilk Zinger Crunch", cat:"Chicken", price:790, img:IMGS.chicken, desc:"24-hour brined crispy chicken thigh, spicy slaw, toasted potato bun.", hl:true, tag:"Chef's Pick", inv:"i3" },
+        { id:"m3", name:"Foundry Feast Combo", cat:"Combos", price:2490, img:IMGS.combo, desc:"2 Smash Burgers, 2 Crispy Chicken Burgers, Large Fries & 1.5L Drink.", hl:true, tag:"Save 18%", inv:"i1" },
+        { id:"m4", name:"Truffle Swiss Melt", cat:"Burgers", price:1050, img:IMGS.smash, desc:"Beef patty, Swiss cheese, sauteed mushrooms, garlic herb aioli.", hl:false, tag:"Signature", inv:"i1" },
+        { id:"m5", name:"6pc Smoky BBQ Wings", cat:"Chicken", price:690, img:IMGS.wings, desc:"Crisp fried chicken wings tossed in house hickory BBQ glaze.", hl:false, tag:"Crispy", inv:"i3" },
+        { id:"m6", name:"Loaded Cheese Fries", cat:"Sides", price:520, img:IMGS.fries, desc:"Hand-cut fries with warm aged cheddar sauce and beef crumble.", hl:false, tag:"Shareable", inv:"i4" },
+        { id:"m7", name:"Salted Belgian Shake", cat:"Drinks", price:490, img:IMGS.shake, desc:"Hand-spun vanilla bean ice cream with dark chocolate & caramel.", hl:false, tag:"Cold", inv:"i6" },
+        { id:"m8", name:"Chilled Craft Cola", cat:"Drinks", price:180, img:IMGS.cola, desc:"Ice-cold 500ml bottle served with lemon slice.", hl:false, tag:"Drink", inv:"i5" }
+      ],
+      inventory: [
+        { id:"i1", name:"Prime Beef Patties (120g)", qty:52, unit:"pcs", min:15 },
+        { id:"i2", name:"Potato Brioche Buns", qty:60, unit:"pcs", min:20 },
+        { id:"i3", name:"Buttermilk Chicken Fillets", qty:11, unit:"pcs", min:15 },
+        { id:"i4", name:"Skin-On Fries", qty:25, unit:"kg", min:8 },
+        { id:"i5", name:"Cola Bottles", qty:72, unit:"pcs", min:20 },
+        { id:"i6", name:"Ice Cream Base", qty:9, unit:"L", min:10 },
+        { id:"i7", name:"Kraft Takeaway Boxes", qty:95, unit:"pcs", min:25 }
+      ],
+      tables: [
+        { id:"T1", label:"Table 1", seats:2, zone:"Indoor Hall", status:"available", guest:"" },
+        { id:"T2", label:"Table 2", seats:4, zone:"Indoor Hall", status:"occupied", guest:"Bilal Ahmad" },
+        { id:"T3", label:"Table 3", seats:4, zone:"Family Booth", status:"reserved", guest:"Ayesha Khan" },
+        { id:"T4", label:"Table 4", seats:6, zone:"Family Booth", status:"available", guest:"" },
+        { id:"T5", label:"Table 5", seats:4, zone:"Outdoor Patio", status:"available", guest:"" },
+        { id:"T6", label:"Table 6", seats:8, zone:"VIP Lounge", status:"available", guest:"" }
+      ],
+      reservations: [
+        { id:"r1", code:"RES-4821", name:"Ayesha Khan", phone:"0321-5550192", date:new Date().toISOString().slice(0,10), time:"20:30", guests:4, zone:"Family Booth", notes:"Corner booth", status:"pending" }
+      ],
+      invoices: [
+        { id:"inv1", no:"INV-1001", time:"01:15 PM", type:"Dine-In", tbl:"T2", items:[{name:"Foundry Double Smash",qty:2,price:950},{name:"Chilled Craft Cola",qty:2,price:180}], sub:2260, disc:0, tax:113, total:2373, pay:"Card" }
+      ]
+    });
+
+    let state = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || defaultData(); } catch { return defaultData(); } })();
+    let pubCat = "All", posCat = "All", bag = [], posCart = [];
+
+    const saveState = () => localStorage.setItem(KEY, JSON.stringify(state));
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+    const money = n => state.currency + Number(n || 0).toLocaleString(undefined,{maximumFractionDigits:2});
+    function toast(msg){ const el=document.getElementById("toast"); el.textContent=msg; el.style.display="block"; clearTimeout(window._t); window._t=setTimeout(()=>el.style.display="none",2500); }
+    function resetDemo(){ if(confirm("Reset all demo data?")){ state=defaultData(); bag=[]; posCart=[]; saveState(); renderAll(); toast("Demo data reset."); } }
+
+    /* Mode & Page Switching */
+    function toggleMode(mode, tab){
+      document.getElementById("publicSite").style.display = mode==="public" ? "block" : "none";
+      document.getElementById("adminShell").classList.toggle("active", mode==="admin");
+      if(mode==="admin" && tab) openAdminTab(tab);
+      renderAll();
+      window.scrollTo(0,0);
+    }
+    function openPublicPage(page, anchor){
+      document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+      document.getElementById("pub-"+page).classList.add("active");
+      document.getElementById("navHome").classList.toggle("active", page==="home");
+      document.getElementById("navRes").classList.toggle("active", page==="reservations");
+      if(anchor) setTimeout(()=>document.getElementById(anchor)?.scrollIntoView({behavior:"smooth"}),50);
+      else window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function openAdminTab(tab){
+      const titles = {highlights:"Owner Highlights & KPIs", reception:"Reception & Floor Desk", billing:"Billing & POS Register", inventory:"Kitchen Inventory"};
+      document.getElementById("adminTitle").textContent = titles[tab] || "Back-Office";
+      document.querySelectorAll(".admin-tab").forEach(b=>b.classList.toggle("active", b.dataset.tab===tab));
+      document.querySelectorAll(".admin-page").forEach(p=>p.classList.remove("active"));
+      document.getElementById("adm-"+tab).classList.add("active");
+      renderAll();
+    }
+
+    /* Public Home, Menu & Bag */
+    function renderPublic(){
+      const hls = state.menu.filter(m=>m.hl);
+      document.getElementById("pubHighlightsGrid").innerHTML = hls.length ? hls.map(m=>`
+        <div class="special-card">
+          <div class="special-thumb"><img src="${esc(m.img)}" alt="${esc(m.name)}" /><span class="special-tag">${esc(m.tag||"Featured")}</span></div>
+          <div class="special-body">
+            <div><h3 style="font-size:1.12rem;margin-bottom:.25rem">${esc(m.name)}</h3><p style="font-size:.85rem;color:var(--soft)">${esc(m.desc)}</p></div>
+            <div class="special-foot"><strong style="font-size:1.05rem">${money(m.price)}</strong><button class="btn btn-primary btn-sm" onclick="addToBag('${m.id}')">+ Add to Bag</button></div>
+          </div>
+        </div>`).join("") : `<p style="color:var(--muted)">No featured dishes yet.</p>`;
+
+      const cats = ["All", ...new Set(state.menu.map(m=>m.cat))];
+      document.getElementById("pubCatTabs").innerHTML = cats.map(c=>`<button class="cat-tab ${pubCat===c?"active":""}" onclick="pubCat='${esc(c)}';renderPublic()">${esc(c)}</button>`).join("");
+      const list = pubCat==="All" ? state.menu : state.menu.filter(m=>m.cat===pubCat);
+      document.getElementById("pubMenuGrid").innerHTML = list.map(m=>`
+        <div class="menu-row">
+          <img src="${esc(m.img)}" alt="${esc(m.name)}" />
+          <div class="menu-row-info">
+            <div style="display:flex;justify-content:space-between;gap:.5rem"><strong>${esc(m.name)}</strong><strong>${money(m.price)}</strong></div>
+            <p style="font-size:.82rem;color:var(--soft);margin:.2rem 0 .5rem">${esc(m.desc)}</p>
+            <button class="btn btn-outline btn-sm" onclick="addToBag('${m.id}')">+ Add to Order</button>
+          </div>
+        </div>`).join("");
+      renderBag();
+    }
+    function toggleDrawer(open){ document.getElementById("orderDrawer").classList.toggle("open", open); }
+    function addToBag(id){
+      const m = state.menu.find(x=>x.id===id); if(!m) return;
+      const ex = bag.find(x=>x.id===id);
+      if(ex) ex.qty++; else bag.push({id:m.id,name:m.name,price:m.price,qty:1,inv:m.inv});
+      renderBag(); toast(`Added ${m.name} to bag`);
+    }
+    function renderBag(){
+      document.getElementById("bagCount").textContent = bag.reduce((s,i)=>s+i.qty,0);
+      const total = bag.reduce((s,i)=>s+i.price*i.qty,0);
+      document.getElementById("drawerTotal").textContent = money(total);
+      document.getElementById("drawerBody").innerHTML = bag.length ? bag.map((i,idx)=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--border)">
+          <div><div style="font-weight:600;font-size:.89rem">${esc(i.name)}</div><div style="font-size:.78rem;color:var(--muted)">${money(i.price)} &times; ${i.qty}</div></div>
+          <div style="display:flex;gap:.3rem;align-items:center">
+            <button class="btn btn-outline btn-sm" onclick="bag[${idx}].qty--;if(bag[${idx}].qty<=0)bag.splice(${idx},1);renderBag()">-</button>
+            <button class="btn btn-outline btn-sm" onclick="bag[${idx}].qty++;renderBag()">+</button>
+          </div>
+        </div>`).join("") : `<p style="color:var(--muted);text-align:center;margin-top:2rem">Your order bag is empty.</p>`;
+    }
+    function sendBagToPos(){
+      if(!bag.length) return toast("Add items first.");
+      bag.forEach(b=>{ const ex=posCart.find(p=>p.id===b.id); if(ex) ex.qty+=b.qty; else posCart.push({...b}); });
+      bag=[]; toggleDrawer(false); toggleMode("admin","billing"); toast("Order sent to POS Register!");
+    }
+
+    /* Reservations */
+    function renderReservations(){
+      const d = document.getElementById("resDate"); if(!d.value) d.value = new Date().toISOString().slice(0,10);
+      document.getElementById("pubBookingsList").innerHTML = state.reservations.slice().reverse().map(r=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--border)">
+          <div><strong>${esc(r.name)}</strong> <span style="font-size:.78rem;color:var(--muted)">(${esc(r.code)})</span><div style="font-size:.79rem;color:var(--soft)">${esc(r.date)} at ${esc(r.time)} &bull; ${r.guests}p &bull; ${esc(r.zone)}</div></div>
+          <span class="badge ${r.status==="seated"?"b-ok":r.status==="cancelled"?"b-danger":"b-warn"}">${esc(r.status)}</span>
+        </div>`).join("");
+    }
+    function submitReservation(e){
+      e.preventDefault();
+      const code = "RES-"+Math.floor(1000+Math.random()*9000);
+      state.reservations.push({
+        id:"r"+Date.now(), code, name:resName.value.trim(), phone:resPhone.value.trim(),
+        date:resDate.value, time:resTime.value, guests:+resGuests.value||2, zone:resZone.value, notes:resNotes.value.trim(), status:"pending"
+      });
+      saveState(); e.target.reset(); resDate.value=new Date().toISOString().slice(0,10); renderAll();
+      toast(`Confirmed! Code: ${code}`);
+    }
+
+    /* Owner Highlights */
+    function renderHighlights(){
+      const rev = state.invoices.reduce((s,i)=>s+i.total,0);
+      const occ = state.tables.filter(t=>t.status==="occupied").length;
+      const pend = state.reservations.filter(r=>r.status==="pending").length;
+      const low = state.inventory.filter(i=>i.qty<=i.min).length;
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="card"><div style="font-size:.74rem;color:var(--muted);font-weight:700">TODAY'S REVENUE</div><div class="kpi-val">${money(rev)}</div><div style="font-size:.77rem;color:var(--soft)">${state.invoices.length} bills</div></div>
+        <div class="card"><div style="font-size:.74rem;color:var(--muted);font-weight:700">OCCUPIED TABLES</div><div class="kpi-val">${occ} / ${state.tables.length}</div><div style="font-size:.77rem;color:var(--soft)">Live floor count</div></div>
+        <div class="card"><div style="font-size:.74rem;color:var(--muted);font-weight:700">PENDING BOOKINGS</div><div class="kpi-val">${pend}</div><div style="font-size:.77rem;color:var(--soft)">Awaiting check-in</div></div>
+        <div class="card"><div style="font-size:.74rem;color:var(--muted);font-weight:700">LOW STOCK ALERTS</div><div class="kpi-val" style="color:${low?"var(--danger)":"var(--ok)"}">${low}</div><div style="font-size:.77rem;color:var(--soft)">Items below min</div></div>`;
+      document.getElementById("hlBody").innerHTML = state.menu.map(m=>`
+        <tr>
+          <td><strong>${esc(m.name)}</strong><div style="font-size:.76rem;color:var(--muted)">${money(m.price)}</div></td>
+          <td><input type="text" value="${esc(m.tag||"")}" onchange="state.menu.find(x=>x.id==='${m.id}').tag=this.value;saveState();renderPublic()" style="padding:.28rem .45rem;border:1px solid var(--border);border-radius:4px;font-size:.79rem;max-width:110px" /></td>
+          <td>${m.hl?`<span class="badge b-warn">Highlighted</span>`:`<span class="badge b-muted">Standard</span>`}</td>
+          <td><button class="btn btn-sm ${m.hl?"btn-dark":"btn-outline"}" onclick="toggleHl('${m.id}')">${m.hl?"Featured":"Highlight"}</button></td>
+        </tr>`).join("");
+    }
+    function toggleHl(id){ const m=state.menu.find(x=>x.id===id); if(m){m.hl=!m.hl; saveState(); renderAll(); toast(m.hl?"Added to Highlights":"Removed from Highlights");} }
+    function addMenuItem(e){
+      e.preventDefault();
+      state.menu.unshift({
+        id:"m"+Date.now(), name:newMName.value.trim(), cat:newMCat.value, price:+newMPrice.value||0,
+        img:IMGS.smash, desc:newMDesc.value.trim()||"Freshly prepared daily.", hl:newMHl.checked, tag:newMTag.value.trim()||"New", inv:"i1"
+      });
+      saveState(); e.target.reset(); renderAll(); toast("New dish added!");
+    }
+
+    /* Reception */
+    function renderReception(){
+      const av=state.tables.filter(t=>t.status==="available").length, oc=state.tables.filter(t=>t.status==="occupied").length, rs=state.tables.filter(t=>t.status==="reserved").length;
+      document.getElementById("recSummary").innerHTML = `<span class="badge b-ok">Available: ${av}</span><span class="badge b-danger">Occupied: ${oc}</span><span class="badge b-warn">Reserved: ${rs}</span>`;
+      document.getElementById("floorGrid").innerHTML = state.tables.map(t=>`
+        <div class="t-box ${t.status}" onclick="cycleTable('${t.id}')">
+          <div style="display:flex;justify-content:space-between"><strong>${esc(t.label)}</strong><span style="font-size:.74rem;color:var(--muted)">${t.seats}p</span></div>
+          <div style="font-size:.75rem;color:var(--muted)">${esc(t.zone)}</div>
+          <div style="margin-top:.35rem;font-size:.79rem;font-weight:700;text-transform:capitalize">${t.status}${t.guest?": "+esc(t.guest):""}</div>
+        </div>`).join("");
+      const free = state.tables.filter(t=>t.status==="available");
+      document.getElementById("walkTable").innerHTML = free.length ? free.map(t=>`<option value="${t.id}">${esc(t.label)} (${t.seats}p)</option>`).join("") : `<option value="">No free tables</option>`;
+      document.getElementById("recResBody").innerHTML = state.reservations.slice().reverse().map(r=>`
+        <tr>
+          <td><strong>${esc(r.name)}</strong><div style="font-size:.74rem;color:var(--muted)">${esc(r.code)} &bull; ${esc(r.phone)}</div></td>
+          <td>${esc(r.date)}<div style="font-size:.75rem;color:var(--muted)">${esc(r.time)} (${r.guests}p)</div></td>
+          <td>${esc(r.zone)}</td>
+          <td><span class="badge ${r.status==="seated"?"b-ok":r.status==="cancelled"?"b-danger":"b-warn"}">${esc(r.status)}</span></td>
+          <td>${r.status==="pending"?`<button class="btn btn-dark btn-sm" onclick="seatRes('${r.id}')">Seat</button> <button class="btn btn-outline btn-sm" onclick="cancelRes('${r.id}')">Cancel</button>`:"Done"}</td>
+        </tr>`).join("");
+    }
+    function cycleTable(id){ const t=state.tables.find(x=>x.id===id); const o=["available","occupied","reserved"]; t.status=o[(o.indexOf(t.status)+1)%3]; if(t.status==="available")t.guest=""; saveState(); renderAll(); }
+    function seatWalkIn(e){ e.preventDefault(); const tid=walkTable.value; if(!tid) return toast("No free tables."); const t=state.tables.find(x=>x.id===tid); t.status="occupied"; t.guest=walkName.value.trim(); saveState(); e.target.reset(); renderAll(); toast(`Seated at ${t.label}`); }
+    function seatRes(id){ const r=state.reservations.find(x=>x.id===id); r.status="seated"; const t=state.tables.find(x=>x.status==="reserved"&&x.guest===r.name)||state.tables.find(x=>x.status==="available"); if(t){t.status="occupied";t.guest=r.name;} saveState(); renderAll(); toast(`${r.name} seated!`); }
+    function cancelRes(id){ state.reservations.find(x=>x.id===id).status="cancelled"; saveState(); renderAll(); toast("Cancelled."); }
+
+    /* Billing / POS */
+    function renderBilling(){
+      const cats=["All",...new Set(state.menu.map(m=>m.cat))];
+      document.getElementById("posCats").innerHTML = cats.map(c=>`<button class="cat-tab ${posCat===c?"active":""}" onclick="posCat='${esc(c)}';renderPosMenu()">${esc(c)}</button>`).join("");
+      document.getElementById("posTable").innerHTML = state.tables.map(t=>`<option value="${t.id}">${esc(t.label)} (${t.status})</option>`).join("");
+      renderPosMenu(); renderPosCart();
+      document.getElementById("invBody").innerHTML = state.invoices.slice().reverse().map(i=>`
+        <tr><td><strong>${esc(i.no)}</strong></td><td>${esc(i.time)}</td><td>${esc(i.type)} ${i.tbl!=="-"?`(${esc(i.tbl)})`:""}</td><td>${i.items.reduce((s,x)=>s+x.qty,0)} items</td><td>${esc(i.pay)}</td><td><strong>${money(i.total)}</strong></td><td><button class="btn btn-outline btn-sm" onclick="openReceipt('${i.id}')">Receipt</button></td></tr>`).join("");
+    }
+    function renderPosMenu(){
+      const q=(posSearch.value||"").toLowerCase();
+      const list=state.menu.filter(m=>(posCat==="All"||m.cat===posCat)&&m.name.toLowerCase().includes(q));
+      document.getElementById("posGrid").innerHTML = list.map(m=>`
+        <button class="pos-tile" onclick="addPos('${m.id}')">
+          <img src="${esc(m.img)}" alt="${esc(m.name)}" />
+          <div style="padding:.45rem"><div style="font-weight:600;font-size:.8rem">${esc(m.name)}</div><div style="font-weight:700;font-size:.82rem;color:var(--brand)">${money(m.price)}</div></div>
+        </button>`).join("");
+    }
+    function addPos(id){ const m=state.menu.find(x=>x.id===id); const ex=posCart.find(c=>c.id===id); if(ex)ex.qty++; else posCart.push({id:m.id,name:m.name,price:m.price,qty:1,inv:m.inv}); renderPosCart(); }
+    function renderPosCart(){
+      document.getElementById("posCartBox").innerHTML = posCart.length ? posCart.map((c,i)=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:.45rem 0;border-bottom:1px dashed var(--border);font-size:.84rem">
+          <div><strong>${esc(c.name)}</strong><div style="font-size:.75rem;color:var(--muted)">${money(c.price)}</div></div>
+          <div style="display:flex;align-items:center;gap:.3rem">
+            <button class="btn btn-outline btn-sm" onclick="posCart[${i}].qty--;if(posCart[${i}].qty<=0)posCart.splice(${i},1);renderPosCart()">-</button>
+            <strong>${c.qty}</strong>
+            <button class="btn btn-outline btn-sm" onclick="posCart[${i}].qty++;renderPosCart()">+</button>
+          </div>
+          <strong>${money(c.price*c.qty)}</strong>
+        </div>`).join("") : `<p style="color:var(--muted);text-align:center;padding:1rem 0;font-size:.85rem">Select items from the left to build a bill</p>`;
+      renderPosTotals();
+    }
+    function posCalc(){
+      const sub=posCart.reduce((s,c)=>s+c.price*c.qty,0), dp=Math.max(0,Math.min(100,+posDisc.value||0)), tp=Math.max(0,+posTax.value||0);
+      const disc=sub*(dp/100), tax=(sub-disc)*(tp/100);
+      return {sub,disc,tax,total:sub-disc+tax,dp,tp};
+    }
+    function renderPosTotals(){
+      const t=posCalc();
+      document.getElementById("posTotals").innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-size:.85rem"><span>Subtotal</span><span>${money(t.sub)}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:.85rem"><span>Discount (${t.dp}%)</span><span>-${money(t.disc)}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:.85rem"><span>Tax (${t.tp}%)</span><span>${money(t.tax)}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:1.1rem;font-weight:700;border-top:1px solid var(--warm);padding-top:.4rem;margin-top:.4rem"><span>Total</span><span>${money(t.total)}</span></div>`;
+    }
+    function completeBill(){
+      if(!posCart.length) return toast("Add items first.");
+      const t=posCalc(), type=posType.value, tbl=type==="Dine-In"?posTable.value:"-";
+      const inv={id:"inv"+Date.now(),no:"INV-"+(1001+state.invoices.length),time:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}),type,tbl,items:posCart.map(c=>({name:c.name,qty:c.qty,price:c.price})),sub:t.sub,disc:t.disc,tax:t.tax,total:t.total,pay:posPay.value};
+      posCart.forEach(c=>{
+        const s=state.inventory.find(x=>x.id===c.inv); if(s) s.qty=Math.max(0,s.qty-c.qty);
+        if(c.name.toLowerCase().includes("burger")){ const b=state.inventory.find(x=>x.id==="i2"); if(b) b.qty=Math.max(0,b.qty-c.qty); }
+      });
+      if(type!=="Dine-In"){ const bx=state.inventory.find(x=>x.id==="i7"); if(bx) bx.qty=Math.max(0,bx.qty-1); }
+      else if(tbl!=="-"){ const tb=state.tables.find(x=>x.id===tbl); if(tb){tb.status="occupied";tb.guest=inv.no;} }
+      state.invoices.push(inv); posCart=[]; saveState(); renderAll(); openReceipt(inv.id); toast(`Bill ${inv.no} completed!`);
+    }
+    function openReceipt(id){
+      const i=state.invoices.find(x=>x.id===id); if(!i) return;
+      document.getElementById("receiptPaper").innerHTML = `
+        <div style="text-align:center"><h3 style="font-family:inherit">THE BURGER FOUNDRY</h3><div style="font-size:.76rem">MM Alam Rd, Lahore</div><div style="font-size:.76rem;margin-top:4px">${esc(i.no)} &bull; ${esc(i.time)}</div><div style="font-size:.76rem">${esc(i.type)} ${i.tbl!=="-"?"&bull; "+esc(i.tbl):""}</div></div><hr/>
+        ${i.items.map(x=>`<div style="display:flex;justify-content:space-between;font-size:.82rem;margin:3px 0"><span>${x.qty}x ${esc(x.name)}</span><span>${money(x.qty*x.price)}</span></div>`).join("")}<hr/>
+        <div style="display:flex;justify-content:space-between;font-size:.82rem"><span>Subtotal:</span><span>${money(i.sub)}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:.82rem"><span>Discount:</span><span>-${money(i.disc)}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:.82rem"><span>Tax:</span><span>${money(i.tax)}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:1rem;font-weight:700;margin-top:5px"><span>TOTAL:</span><span>${money(i.total)}</span></div>
+        <div style="font-size:.77rem;margin-top:5px">Paid via: ${esc(i.pay)}</div><hr/><div style="text-align:center;font-size:.77rem">Thank you for dining with us!</div>`;
+      document.getElementById("receiptModal").classList.add("open");
+    }
+
+    /* Inventory */
+    function renderInventory(){
+      const low=state.inventory.filter(i=>i.qty<=i.min);
+      document.getElementById("lowBanner").innerHTML = low.length ? `<div style="background:var(--danger-bg);color:var(--danger);padding:.75rem 1rem;border-radius:8px;margin-bottom:1rem;font-size:.86rem;font-weight:600">Low Stock Alert: ${low.map(i=>`${esc(i.name)} (${i.qty} ${esc(i.unit)})`).join(", ")}</div>` : "";
+      const q=(invSearch.value||"").toLowerCase();
+      document.getElementById("invBody2").innerHTML = state.inventory.filter(i=>i.name.toLowerCase().includes(q)).map(i=>{
+        const pct=Math.min(100,Math.round((i.qty/(i.min*3))*100)), col=i.qty===0?"var(--danger)":i.qty<=i.min?"var(--warn)":"var(--ok)";
+        return `<tr>
+          <td><strong>${esc(i.name)}</strong><div class="stock-track"><div class="stock-fill" style="width:${pct}%;background:${col}"></div></div></td>
+          <td><strong>${i.qty}</strong> ${esc(i.unit)}<div style="font-size:.72rem;color:var(--muted)">Min: ${i.min}</div></td>
+          <td><span class="badge ${i.qty===0?"b-danger":i.qty<=i.min?"b-warn":"b-ok"}">${i.qty===0?"Out":i.qty<=i.min?"Low":"OK"}</span></td>
+          <td style="display:flex;gap:.25rem;flex-wrap:wrap">
+            <button class="btn btn-outline btn-sm" onclick="adjInv('${i.id}',-1)">-1</button>
+            <button class="btn btn-outline btn-sm" onclick="adjInv('${i.id}',1)">+1</button>
+            <button class="btn btn-dark btn-sm" onclick="adjInv('${i.id}',10)">+10</button>
+          </td></tr>`;
+      }).join("");
+    }
+    function adjInv(id,d){ const i=state.inventory.find(x=>x.id===id); if(i){i.qty=Math.max(0,i.qty+d); saveState(); renderInventory(); renderHighlights();} }
+    function addInvItem(e){ e.preventDefault(); state.inventory.push({id:"i"+Date.now(),name:invName.value.trim(),qty:+invQty.value||0,unit:invUnit.value.trim()||"pcs",min:+invMin.value||10}); saveState(); e.target.reset(); renderAll(); toast("Added to inventory!"); }
+
+    function renderAll(){
+      currencySelect.value=state.currency;
+      renderPublic(); renderReservations(); renderHighlights(); renderReception(); renderBilling(); renderInventory();
+    }
+    renderAll();
+  </script>
+</body>
+</html>
